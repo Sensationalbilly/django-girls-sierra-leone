@@ -1,0 +1,8 @@
+{
+  "name": "dgsl-db-tools",
+  "private": true,
+  "type": "module",
+  "description": "Imports database/django_girls_portal_full.sql into a hosted MySQL database.",
+  "scripts": { "import": "node db-import.mjs" },
+  "dependencies": { "mysql2": "^3.11.0" }
+}

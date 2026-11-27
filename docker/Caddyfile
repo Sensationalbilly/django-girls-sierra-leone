@@ -1,0 +1,23 @@
+{
+	frankenphp
+	admin off
+}
+
+# Vercel handles HTTPS in front of the container, so this only listens on plain HTTP.
+:{$PORT:80} {
+	root * /app
+	encode zstd gzip
+
+	# Code, SQL and private settings are never served directly (Apache used .htaccess for this).
+	@private path /includes/* /database/* /docker/* /tools/* /uploads/* /.* /Dockerfile /README.md /*.sql /*.md
+	@assets path /assets/*
+
+	route {
+		respond @private 404
+		header @assets Cache-Control "public, max-age=604800"
+		header -X-Powered-By
+		header X-Content-Type-Options nosniff
+		header Referrer-Policy strict-origin-when-cross-origin
+		php_server
+	}
+}

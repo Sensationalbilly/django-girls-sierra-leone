@@ -1,0 +1,10 @@
+# Not uploaded to Vercel.
+.git
+.vercel
+.env*
+includes/mail_settings.php
+includes/db_settings.php
+uploads/avatars/*
+uploads/resources/*
+assets/img/_p-*.png
+tools/node_modules

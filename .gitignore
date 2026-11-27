@@ -1,0 +1,19 @@
+# Private email settings (holds the Gmail app password). The blank example is committed instead.
+includes/mail_settings.php
+includes/db_settings.php
+
+# Files members upload while you test locally
+uploads/avatars/*
+!uploads/avatars/.htaccess
+uploads/resources/*
+!uploads/resources/.htaccess
+
+.vercel
+.env*
+
+# Vercel link, tokens and pulled env files
+.vercel
+.env*
+
+# Node dependencies for tools/
+node_modules/
